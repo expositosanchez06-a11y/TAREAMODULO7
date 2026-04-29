@@ -1,5 +1,6 @@
 public class EmployeeSystem {
 
+    public static final double Vat_Rate = 0.21;
     public String debugMessage = "Iniciando proceso...";
 
     public void process(String type, String name, double salary, int years) {
@@ -12,8 +13,7 @@ public class EmployeeSystem {
             System.out.println("Es un ingeniero");
         }
 
-        double tax = salary * 0.21;
-        double net = salary - tax;
+        double net = CalculateNetSalary(salary);
 
         if (years > 5) {
             net = net + 100;
@@ -22,7 +22,13 @@ public class EmployeeSystem {
         System.out.println("Empleado: " + name + " Salario: " + net);
     }
 
-    public void metodoInutil() {
+    private static double CalculateNetSalary(double salary) {
+        double tax = salary * Vat_Rate;
+        double net = salary - tax;
+        return net;
+    }
+
+    public void () {
         int x = 10 + 5;
     }
 }
